@@ -283,38 +283,38 @@ export function SuperUserList({
         </div>
       </header>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200">
-        <Table className="min-w-[120rem]">
+      <div className="rounded-xl border border-slate-200">
+        <Table className="w-full table-fixed text-xs">
           <TableHeader>
             <TableRow className="border-0 bg-emerald-800 hover:bg-emerald-800">
-              <TableHead className="w-16 whitespace-nowrap bg-emerald-800 px-3 py-3 text-center text-sm font-bold text-white">
+              <TableHead className="w-[5%] bg-emerald-800 px-2 py-2 text-center text-xs font-bold leading-tight text-white">
                 {L("ক্রমিক নং", "No.")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[12%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("নাম", "Name")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("ভূমিকা", "Role")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[13%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("মোবাইল / যোগাযোগ", "Mobile / contact")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("বিভাগ", "Division")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("জেলা", "District")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("উপজেলা", "Upazila")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("ইউনিয়ন", "Union")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[10%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("অনুমোদনের অবস্থা", "Approval status")}
               </TableHead>
-              <TableHead className="whitespace-nowrap bg-emerald-800 px-3 py-3 text-sm font-bold text-white">
+              <TableHead className="w-[15%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
                 {L("কার্যক্রম", "Actions")}
               </TableHead>
             </TableRow>
@@ -333,79 +333,92 @@ export function SuperUserList({
                       index % 2 === 0 ? "bg-white" : "bg-emerald-50/45"
                     }`}
                   >
-                    <TableCell className="whitespace-nowrap px-3 py-3 text-center font-semibold tabular-nums text-slate-700">
+                    <TableCell className="truncate px-2 py-2 text-center font-semibold tabular-nums text-slate-700">
                       {n(index + 1)}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap px-3 py-3 font-semibold text-slate-900">
-                      <span className="block max-w-56 truncate" title={userDisplayName(item, L)}>
+                    <TableCell className="px-2 py-2 font-semibold text-slate-900">
+                      <span className="block truncate" title={userDisplayName(item, L)}>
                         {userDisplayName(item, L)}
                       </span>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap px-3 py-3 text-slate-800">
-                      {getRoleName(item)}
+                    <TableCell className="px-2 py-2 text-slate-800">
+                      <span className="block truncate" title={getRoleName(item)}>
+                        {getRoleName(item)}
+                      </span>
                     </TableCell>
-                    <TableCell className="px-3 py-3 text-slate-800">
-                      <span className="block whitespace-nowrap">{item.mobile || "—"}</span>
+                    <TableCell className="px-2 py-2 text-slate-800">
+                      <span className="block truncate" title={item.mobile || "—"}>
+                        {item.mobile || "—"}
+                      </span>
                       {item.email && (
                         <span
-                          className="block max-w-48 truncate text-xs text-slate-500"
+                          className="block truncate text-[11px] text-slate-500"
                           title={item.email}
                         >
                           {item.email}
                         </span>
                       )}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap px-3 py-3 text-slate-800">
-                      {area.division}
+                    <TableCell className="px-2 py-2 text-slate-800">
+                      <span className="block truncate" title={area.division}>
+                        {area.division}
+                      </span>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap px-3 py-3 text-slate-800">
-                      {area.district}
+                    <TableCell className="px-2 py-2 text-slate-800">
+                      <span className="block truncate" title={area.district}>
+                        {area.district}
+                      </span>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap px-3 py-3 text-slate-800">
-                      {area.upazila}
+                    <TableCell className="px-2 py-2 text-slate-800">
+                      <span className="block truncate" title={area.upazila}>
+                        {area.upazila}
+                      </span>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap px-3 py-3 font-medium text-slate-900">
-                      {area.union}
+                    <TableCell className="px-2 py-2 font-medium text-slate-900">
+                      <span className="block truncate" title={area.union}>
+                        {area.union}
+                      </span>
                     </TableCell>
-                    <TableCell className="px-3 py-3">
+                    <TableCell className="px-2 py-2">
                       <span
-                        className={`inline-flex whitespace-nowrap rounded-full border px-3 py-1 text-sm font-semibold ${statusInfo.className}`}
+                        className={`inline-flex max-w-full truncate rounded-full border px-2 py-1 text-xs font-semibold ${statusInfo.className}`}
+                        title={statusInfo.label}
                       >
                         {statusInfo.label}
                       </span>
                     </TableCell>
-                    <TableCell className="px-3 py-3">
-                      <div className="flex items-center gap-1.5">
+                    <TableCell className="px-2 py-2">
+                      <div className="flex flex-wrap items-center gap-1">
                         <Button
                           type="button"
                           size="sm"
                           variant="outline"
-                          className="h-8 whitespace-nowrap border-slate-300 px-2 text-xs"
+                          className="h-7 whitespace-nowrap border-slate-300 px-2 py-1 text-xs"
                           onClick={() => openDialog("details", item)}
                         >
-                          <Eye aria-hidden="true" className="mr-1 size-3.5" />
+                          <Eye aria-hidden="true" className="mr-1 size-3" />
                           {L("বিস্তারিত", "Details")}
                         </Button>
                         <Button
                           type="button"
                           size="sm"
                           variant="outline"
-                          className="h-8 whitespace-nowrap border-emerald-300 px-2 text-xs text-emerald-800 hover:bg-emerald-50"
+                          className="h-7 whitespace-nowrap border-emerald-300 px-2 py-1 text-xs text-emerald-800 hover:bg-emerald-50"
                           disabled={protectedAccount}
                           onClick={() => openDialog("edit", item)}
                         >
-                          <Pencil aria-hidden="true" className="mr-1 size-3.5" />
+                          <Pencil aria-hidden="true" className="mr-1 size-3" />
                           {L("সম্পাদনা", "Edit")}
                         </Button>
                         <Button
                           type="button"
                           size="sm"
                           variant="outline"
-                          className="h-8 whitespace-nowrap border-amber-300 px-2 text-xs text-amber-900 hover:bg-amber-50"
+                          className="h-7 whitespace-nowrap border-amber-300 px-2 py-1 text-xs text-amber-900 hover:bg-amber-50"
                           disabled={protectedAccount}
                           onClick={() => openDialog("status", item)}
                         >
-                          <SlidersHorizontal aria-hidden="true" className="mr-1 size-3.5" />
+                          <SlidersHorizontal aria-hidden="true" className="mr-1 size-3" />
                           {L("অবস্থা পরিবর্তন", "Change status")}
                         </Button>
                       </div>

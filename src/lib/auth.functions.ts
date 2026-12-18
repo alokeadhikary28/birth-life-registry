@@ -1122,6 +1122,10 @@ export const createStaff = createServerFn({ method: "POST" })
       }
       districtId = upazilaArea.district_id;
     }
+    const profileUnionId =
+      data.role === "worker" || data.role === "police" || data.role === "admin"
+        ? (data.unionId ?? null)
+        : null;
     const { error: pe } = await db.from("profiles").insert({
       id: uid,
       name_bn: data.nameBn,
@@ -1133,10 +1137,8 @@ export const createStaff = createServerFn({ method: "POST" })
       executive_position: profilePosition,
       district_id: districtId,
       upazila_id: data.role === "district" || data.role === "super" ? null : upazilaId || null,
-      union_id:
-        data.role === "worker" || data.role === "police" || data.role === "admin"
-          ? (data.unionId ?? null)
-          : null,
+      union_id: profileUnionId,
+      station_id: profileUnionId,
       ward: fieldRole ? (data.ward ?? 1) : null,
       active: true,
       status: "active",
@@ -1150,8 +1152,23 @@ export const createStaff = createServerFn({ method: "POST" })
           cleanupError.message,
         );
       await restoreRegistrationRequest();
-      console.error("Could not create staff profile", errorDetails(pe));
-      return { ok: false as const, error: "profile_failed" };
+      const databaseError = {
+        code: pe.code,
+        message: pe.message,
+        details: pe.details,
+        hint: pe.hint,
+      };
+      console.error("Could not create staff profile", {
+        operation: "insert",
+        table: "profiles",
+        userId: uid,
+        role: data.role,
+        upazilaId: data.role === "district" || data.role === "super" ? null : upazilaId || null,
+        unionId: profileUnionId,
+        executivePosition: profilePosition,
+        error: { ...databaseError, ...errorDetails(pe) },
+      });
+      return { ok: false as const, error: "profile_failed", databaseError };
     }
     const { error: roleError } = await db
       .from("user_roles")

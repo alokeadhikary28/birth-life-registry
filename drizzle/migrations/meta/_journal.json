@@ -309,6 +309,13 @@
       "when": 1795270003000,
       "tag": "0044_super_admin_user_management",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1795270004000,
+      "tag": "0045_profile_provisioning_compatibility",
+      "breakpoints": true
     }
   ]
 }

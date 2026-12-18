@@ -155,6 +155,7 @@ export function ApprovalManagement() {
       if (!result.ok) {
         console.error("Could not provision staff registration request", {
           error: result.error,
+          ...(result.error === "profile_failed" ? { databaseError: result.databaseError } : {}),
         });
         if (result.error === "mfa_required") {
           toast.error(L("অনুমোদনের জন্য MFA যাচাই করুন", "Verify MFA to approve this request"));
@@ -187,11 +188,18 @@ export function ApprovalManagement() {
             ),
           );
         } else if (result.error === "profile_failed") {
+          const diagnostic = [
+            `code: ${result.databaseError.code || "n/a"}`,
+            `message: ${result.databaseError.message || "n/a"}`,
+            `details: ${result.databaseError.details || "n/a"}`,
+            `hint: ${result.databaseError.hint || "n/a"}`,
+          ].join(" | ");
           toast.error(
             L(
-              "profiles-এ অ্যাকাউন্টের তথ্য লেখা যায়নি। সার্ভার লগে constraint বা trigger-এর ত্রুটি দেখুন।",
-              "Could not write the profile. Check the server log for a profile constraint or trigger error.",
+              "profiles-এ অ্যাকাউন্টের তথ্য লেখা যায়নি। সার্ভার লগে আসল database/schema error details দেখুন।",
+              "Could not write the profile. Check the server log for the database/schema error details.",
             ),
+            { description: diagnostic, duration: 15_000 },
           );
         } else if (result.error === "role_failed") {
           toast.error(

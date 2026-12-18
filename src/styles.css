@@ -120,7 +120,6 @@
 }
 
 .dashboard-content {
-  scrollbar-width: thin;
   overflow-y: auto;
 }
 
@@ -176,6 +175,18 @@
   .super-admin-shell {
     padding-right: 2rem;
     padding-left: 2rem;
+  }
+}
+
+.super-admin-shell--wide {
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .super-admin-shell--wide {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
   }
 }
 
@@ -302,6 +313,12 @@
 @layer base {
   * {
     border-color: var(--color-border);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
   }
 
   body {

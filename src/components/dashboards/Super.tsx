@@ -1044,18 +1044,20 @@ export function SuperDashboard({
             userListLabel?.en ?? "Created users",
           )}
           description={
-            [
-              "users-municipal",
-              "users-uno",
-              "users-ddlg",
-              "users-dc",
-              "users-commissioner",
-            ].includes(activePanel)
-              ? L(
-                  "প্রোফাইলে সংরক্ষিত নির্দিষ্ট পদবি অনুযায়ী তালিকা",
-                  "Filtered by the position stored on each profile",
-                )
-              : L("নাম, ভূমিকা ও এলাকার তথ্য", "Names, roles, and area assignments")
+            activePanel === "users-admin"
+              ? undefined
+              : [
+                    "users-municipal",
+                    "users-uno",
+                    "users-ddlg",
+                    "users-dc",
+                    "users-commissioner",
+                  ].includes(activePanel)
+                ? L(
+                    "প্রোফাইলে সংরক্ষিত নির্দিষ্ট পদবি অনুযায়ী তালিকা",
+                    "Filtered by the position stored on each profile",
+                  )
+                : L("নাম, ভূমিকা ও এলাকার তথ্য", "Names, roles, and area assignments")
           }
         />
       )}

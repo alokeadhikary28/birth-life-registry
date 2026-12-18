@@ -23,7 +23,7 @@ function SuperAdminActionRoute() {
   return (
     <DashboardGate flushViewport={user?.role === "super"}>
       {user?.role === "super" ? (
-        <SuperAdminShell>
+        <SuperAdminShell className={action.startsWith("users-") ? "super-admin-shell--wide" : ""}>
           <SuperActionPage action={action} />
         </SuperAdminShell>
       ) : (

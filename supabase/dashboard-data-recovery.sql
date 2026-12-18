@@ -40,7 +40,15 @@ BEGIN
   INTO missing_columns
   FROM (VALUES
     ('profiles', 'id'),
+    ('profiles', 'name_bn'),
+    ('profiles', 'name_en'),
+    ('profiles', 'mobile'),
+    ('profiles', 'email'),
     ('profiles', 'active'),
+    ('profiles', 'status'),
+    ('profiles', 'approval_status'),
+    ('profiles', 'executive_position'),
+    ('profiles', 'created_at'),
     ('profiles', 'upazila_id'),
     ('profiles', 'union_id'),
     ('profiles', 'ward'),

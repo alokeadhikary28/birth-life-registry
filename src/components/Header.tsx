@@ -241,15 +241,17 @@ export function Header() {
       ? EXECUTIVE_POSITIONS.find((position) => position.role === activeRole)
       : undefined;
   const activeProfilePositionTitle =
-    user?.role === "district" && activeRole === "ddlg_dc"
-      ? L("ডিডিএলজি / জেলা প্রশাসক", "DDLG / District Commissioner")
-      : user?.role === "admin" && activeRole === "up_official"
-        ? L("ইউপি প্রশাসনিক কর্মকর্তা", "UP Administrative Officer")
-        : user?.role === "admin" && activeRole === "up_secretary"
-          ? L("ইউপি সচিব", "Union Parishad Secretary")
-          : matchingExecutivePosition
-            ? L(matchingExecutivePosition.bn, matchingExecutivePosition.en)
-            : null;
+    user?.role === "super"
+      ? null
+      : user?.role === "district" && activeRole === "ddlg_dc"
+        ? L("ডিডিএলজি / জেলা প্রশাসক", "DDLG / District Commissioner")
+        : user?.role === "admin" && activeRole === "up_official"
+          ? L("ইউপি প্রশাসনিক কর্মকর্তা", "UP Administrative Officer")
+          : user?.role === "admin" && activeRole === "up_secretary"
+            ? L("ইউপি সচিব", "Union Parishad Secretary")
+            : matchingExecutivePosition
+              ? L(matchingExecutivePosition.bn, matchingExecutivePosition.en)
+              : null;
   const canSwitchUnion = user?.role === "admin" && demoMode;
   const stationUpazila = state.upazilas.find((item) => item.id === "manirampur") ?? state.upazilas.find((item) => item.id === user?.upazilaId);
   const stationOptions = stationUpazila ? getStationsForUpazila(stationUpazila.id, stationUpazila.unions) : [];

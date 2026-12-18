@@ -1,8 +1,19 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Eye, Pencil, Search, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, Eye, Pencil, Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuPortal,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -89,7 +100,7 @@ export function SuperUserList({
   users: User[];
   upazilas: Upazila[];
   title: string;
-  description: string;
+  description?: string;
 }) {
   const { L, n, refresh } = useApp();
   const saveManagedProfile = useServerFn(manageSuperAdminProfile);
@@ -127,7 +138,7 @@ export function SuperUserList({
     });
   }, [L, search, upazilas, users]);
 
-  const openDialog = (mode: DialogMode, target: User) => {
+  const openDialog = (mode: DialogMode, target: User, status?: ManagedStatus) => {
     setDialog({ mode, user: target });
     if (mode === "edit") {
       setEditValues({
@@ -136,7 +147,7 @@ export function SuperUserList({
         mobile: target.mobile ?? "",
       });
     }
-    if (mode === "status") setNextStatus(getSuperUserAccountStatus(target));
+    if (mode === "status") setNextStatus(status ?? getSuperUserAccountStatus(target));
   };
 
   const saveProfile = async (event: FormEvent<HTMLFormElement>) => {
@@ -256,11 +267,11 @@ export function SuperUserList({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
+    <section className="w-full min-w-0 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:p-3">
       <header className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="font-display text-xl font-bold leading-8 text-slate-950">{title}</h2>
-          <p className="text-sm leading-6 text-slate-600">{description}</p>
+          {description && <p className="text-sm leading-6 text-slate-600">{description}</p>}
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <label className="relative block w-full sm:w-72">
@@ -283,38 +294,50 @@ export function SuperUserList({
         </div>
       </header>
 
-      <div className="rounded-xl border border-slate-200">
-        <Table className="w-full table-fixed text-xs">
+      <div className="w-full min-w-0 rounded-xl border border-slate-200">
+        <Table className="w-full table-fixed text-sm">
+          <colgroup>
+            <col className="w-[14%]" />
+            <col className="w-[14%]" />
+            <col className="w-[9%]" />
+            <col className="w-[18%]" />
+            <col className="w-[6%]" />
+            <col className="w-[6%]" />
+            <col className="w-[6%]" />
+            <col className="w-[6%]" />
+            <col className="w-[10%]" />
+            <col className="w-[11%]" />
+          </colgroup>
           <TableHeader>
             <TableRow className="border-0 bg-emerald-800 hover:bg-emerald-800">
-              <TableHead className="w-[5%] bg-emerald-800 px-2 py-2 text-center text-xs font-bold leading-tight text-white">
-                {L("ক্রমিক নং", "No.")}
-              </TableHead>
-              <TableHead className="w-[12%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-2 py-2.5 text-sm font-semibold leading-5 text-white">
                 {L("নাম", "Name")}
               </TableHead>
-              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-2 py-2.5 text-sm font-semibold leading-5 text-white">
                 {L("ভূমিকা", "Role")}
               </TableHead>
-              <TableHead className="w-[13%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
-                {L("মোবাইল / যোগাযোগ", "Mobile / contact")}
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-2 py-2.5 text-sm font-semibold leading-5 text-white">
+                {L("মোবাইল", "Mobile")}
               </TableHead>
-              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-2 py-2.5 text-sm font-semibold leading-5 text-white">
+                {L("যোগাযোগ", "Contact")}
+              </TableHead>
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-1 py-2.5 text-sm font-semibold leading-5 text-white">
                 {L("বিভাগ", "Division")}
               </TableHead>
-              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-1 py-2.5 text-sm font-semibold leading-5 text-white">
                 {L("জেলা", "District")}
               </TableHead>
-              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-1 py-2.5 text-sm font-semibold leading-5 text-white">
                 {L("উপজেলা", "Upazila")}
               </TableHead>
-              <TableHead className="w-[9%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-1 py-2.5 text-sm font-semibold leading-5 text-white">
                 {L("ইউনিয়ন", "Union")}
               </TableHead>
-              <TableHead className="w-[10%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-2 py-2.5 text-xs font-semibold leading-5 text-white">
                 {L("অনুমোদনের অবস্থা", "Approval status")}
               </TableHead>
-              <TableHead className="w-[15%] bg-emerald-800 px-2 py-2 text-xs font-bold leading-tight text-white">
+              <TableHead className="whitespace-nowrap bg-emerald-800 px-2 py-2.5 text-left text-sm font-semibold leading-5 text-white">
                 {L("কার্যক্রম", "Actions")}
               </TableHead>
             </TableRow>
@@ -333,94 +356,85 @@ export function SuperUserList({
                       index % 2 === 0 ? "bg-white" : "bg-emerald-50/45"
                     }`}
                   >
-                    <TableCell className="truncate px-2 py-2 text-center font-semibold tabular-nums text-slate-700">
-                      {n(index + 1)}
+                    <TableCell className="whitespace-nowrap px-2 py-2.5 text-sm font-semibold leading-5 text-slate-900">
+                      <span title={userDisplayName(item, L)}>{userDisplayName(item, L)}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2 font-semibold text-slate-900">
-                      <span className="block truncate" title={userDisplayName(item, L)}>
-                        {userDisplayName(item, L)}
-                      </span>
+                    <TableCell className="whitespace-nowrap px-2 py-2.5 text-sm font-medium leading-5 text-slate-800">
+                      <span title={getRoleName(item)}>{getRoleName(item)}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-slate-800">
-                      <span className="block truncate" title={getRoleName(item)}>
-                        {getRoleName(item)}
-                      </span>
+                    <TableCell className="whitespace-nowrap px-2 py-2.5 text-sm font-medium leading-5 text-slate-800">
+                      <span title={item.mobile || "—"}>{item.mobile || "—"}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-slate-800">
-                      <span className="block truncate" title={item.mobile || "—"}>
-                        {item.mobile || "—"}
-                      </span>
-                      {item.email && (
-                        <span
-                          className="block truncate text-[11px] text-slate-500"
-                          title={item.email}
-                        >
-                          {item.email}
-                        </span>
-                      )}
+                    <TableCell className="whitespace-nowrap px-2 py-2.5 text-xs font-medium leading-5 text-slate-800">
+                      <span title={item.email || "—"}>{item.email || "—"}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-slate-800">
-                      <span className="block truncate" title={area.division}>
-                        {area.division}
-                      </span>
+                    <TableCell className="whitespace-nowrap px-1 py-2.5 text-sm font-medium leading-5 text-slate-800">
+                      <span title={area.division}>{area.division}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-slate-800">
-                      <span className="block truncate" title={area.district}>
-                        {area.district}
-                      </span>
+                    <TableCell className="whitespace-nowrap px-1 py-2.5 text-sm font-medium leading-5 text-slate-800">
+                      <span title={area.district}>{area.district}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2 text-slate-800">
-                      <span className="block truncate" title={area.upazila}>
-                        {area.upazila}
-                      </span>
+                    <TableCell className="whitespace-nowrap px-1 py-2.5 text-sm font-medium leading-5 text-slate-800">
+                      <span title={area.upazila}>{area.upazila}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2 font-medium text-slate-900">
-                      <span className="block truncate" title={area.union}>
-                        {area.union}
-                      </span>
+                    <TableCell className="whitespace-nowrap px-1 py-2.5 text-sm font-medium leading-5 text-slate-900">
+                      <span title={area.union}>{area.union}</span>
                     </TableCell>
-                    <TableCell className="px-2 py-2">
+                    <TableCell className="whitespace-nowrap px-2 py-2.5 text-xs font-medium leading-5">
                       <span
-                        className={`inline-flex max-w-full truncate rounded-full border px-2 py-1 text-xs font-semibold ${statusInfo.className}`}
+                        className={`inline-flex whitespace-nowrap rounded-full border px-1 py-1 text-xs font-semibold leading-5 ${statusInfo.className}`}
                         title={statusInfo.label}
                       >
                         {statusInfo.label}
                       </span>
                     </TableCell>
-                    <TableCell className="px-2 py-2">
-                      <div className="flex flex-wrap items-center gap-1">
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          className="h-7 whitespace-nowrap border-slate-300 px-2 py-1 text-xs"
-                          onClick={() => openDialog("details", item)}
-                        >
-                          <Eye aria-hidden="true" className="mr-1 size-3" />
-                          {L("বিস্তারিত", "Details")}
-                        </Button>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          className="h-7 whitespace-nowrap border-emerald-300 px-2 py-1 text-xs text-emerald-800 hover:bg-emerald-50"
-                          disabled={protectedAccount}
-                          onClick={() => openDialog("edit", item)}
-                        >
-                          <Pencil aria-hidden="true" className="mr-1 size-3" />
-                          {L("সম্পাদনা", "Edit")}
-                        </Button>
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          className="h-7 whitespace-nowrap border-amber-300 px-2 py-1 text-xs text-amber-900 hover:bg-amber-50"
-                          disabled={protectedAccount}
-                          onClick={() => openDialog("status", item)}
-                        >
-                          <SlidersHorizontal aria-hidden="true" className="mr-1 size-3" />
-                          {L("অবস্থা পরিবর্তন", "Change status")}
-                        </Button>
+                    <TableCell className="whitespace-nowrap px-2 py-2.5 text-left">
+                      <div className="mr-auto flex justify-start">
+                        <DropdownMenu modal={false}>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="outline"
+                              className="h-8 gap-1 whitespace-nowrap border-emerald-300 px-2 text-xs text-emerald-900 hover:bg-emerald-50"
+                            >
+                              {L("কার্যক্রম", "Actions")}
+                              <ChevronDown aria-hidden="true" className="size-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-52">
+                            <DropdownMenuItem onSelect={() => openDialog("details", item)}>
+                              <Eye aria-hidden="true" />
+                              {L("বিস্তারিত", "Details")}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              disabled={protectedAccount}
+                              onSelect={() => openDialog("edit", item)}
+                            >
+                              <Pencil aria-hidden="true" />
+                              {L("সম্পাদনা", "Edit")}
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuSub>
+                              <DropdownMenuSubTrigger disabled={protectedAccount}>
+                                <SlidersHorizontal aria-hidden="true" />
+                                {L("অবস্থা পরিবর্তন", "Change status")}
+                              </DropdownMenuSubTrigger>
+                              <DropdownMenuPortal>
+                                <DropdownMenuSubContent>
+                                  {ACCOUNT_STATUS_OPTIONS.map((status) => (
+                                    <DropdownMenuItem
+                                      key={status}
+                                      onSelect={() => openDialog("status", item, status)}
+                                    >
+                                      {accountStatusLabel(status, L)}
+                                    </DropdownMenuItem>
+                                  ))}
+                                </DropdownMenuSubContent>
+                              </DropdownMenuPortal>
+                            </DropdownMenuSub>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </div>
                     </TableCell>
                   </TableRow>

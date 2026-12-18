@@ -76,15 +76,30 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   created_at timestamptz NOT NULL DEFAULT now(),
   district_id text,
   station_id text,
+  executive_position text,
   status text NOT NULL DEFAULT 'active'
-    CHECK (status IN ('pending', 'active', 'rejected')),
+    CHECK (status IN ('pending', 'active', 'rejected', 'suspended', 'cancelled')),
   approval_status text NOT NULL DEFAULT 'approved'
-    CHECK (approval_status IN ('pending', 'approved', 'rejected')),
+    CHECK (approval_status IN ('pending', 'approved', 'rejected', 'suspended', 'cancelled')),
   CONSTRAINT profiles_active_matches_status CHECK (active = (status = 'active')),
   CONSTRAINT profiles_approval_status_matches_access CHECK (
     (approval_status = 'approved' AND status = 'active' AND active)
     OR (approval_status = 'pending' AND status = 'pending' AND NOT active)
     OR (approval_status = 'rejected' AND status = 'rejected' AND NOT active)
+    OR (approval_status = 'suspended' AND status = 'suspended' AND NOT active)
+    OR (approval_status = 'cancelled' AND status = 'cancelled' AND NOT active)
+  ),
+  CONSTRAINT profiles_executive_position_check CHECK (
+    executive_position IS NULL OR executive_position IN (
+      'municipal_executive_officer',
+      'uno',
+      'ddlg',
+      'dc',
+      'addl_registrar_general',
+      'city_corporation_ceo',
+      'divisional_commissioner',
+      'registrar_general'
+    )
   ),
   CONSTRAINT profiles_station_matches_union CHECK (station_id IS NOT DISTINCT FROM union_id)
 );
@@ -102,8 +117,40 @@ ALTER TABLE public.profiles
   ADD COLUMN IF NOT EXISTS created_at timestamptz NOT NULL DEFAULT now(),
   ADD COLUMN IF NOT EXISTS district_id text,
   ADD COLUMN IF NOT EXISTS station_id text,
+  ADD COLUMN IF NOT EXISTS executive_position text,
   ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'active',
   ADD COLUMN IF NOT EXISTS approval_status text NOT NULL DEFAULT 'approved';
+
+ALTER TABLE public.profiles
+  DROP CONSTRAINT IF EXISTS profiles_status_check,
+  ADD CONSTRAINT profiles_status_check
+    CHECK (status IN ('pending', 'active', 'rejected', 'suspended', 'cancelled')),
+  DROP CONSTRAINT IF EXISTS profiles_approval_status_check,
+  ADD CONSTRAINT profiles_approval_status_check
+    CHECK (approval_status IN ('pending', 'approved', 'rejected', 'suspended', 'cancelled')),
+  DROP CONSTRAINT IF EXISTS profiles_approval_status_matches_access,
+  ADD CONSTRAINT profiles_approval_status_matches_access
+    CHECK (
+      (approval_status = 'approved' AND status = 'active' AND active)
+      OR (approval_status = 'pending' AND status = 'pending' AND NOT active)
+      OR (approval_status = 'rejected' AND status = 'rejected' AND NOT active)
+      OR (approval_status = 'suspended' AND status = 'suspended' AND NOT active)
+      OR (approval_status = 'cancelled' AND status = 'cancelled' AND NOT active)
+    ),
+  DROP CONSTRAINT IF EXISTS profiles_executive_position_check,
+  ADD CONSTRAINT profiles_executive_position_check
+    CHECK (
+      executive_position IS NULL OR executive_position IN (
+        'municipal_executive_officer',
+        'uno',
+        'ddlg',
+        'dc',
+        'addl_registrar_general',
+        'city_corporation_ceo',
+        'divisional_commissioner',
+        'registrar_general'
+      )
+    );
 
 CREATE TABLE IF NOT EXISTS public.user_roles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
